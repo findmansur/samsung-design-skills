@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <title>Multi-Select & Bottom Action Bar — One UI</title>
+  <link rel="stylesheet" href="../../samsung-oneui-tokens/assets/oneui-tokens.css" />
+  <link rel="stylesheet" href="../../samsung-oneui-tokens/assets/oneui-adaptive.css" />
+  <style>
+    .shell { min-height: 100dvh; max-width: 780px; margin: 0 auto; padding: 0 var(--oui-gutter) calc(108px + var(--oui-safe-bottom)); }
+    .viewing { min-height: 190px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+    .chk { width: 22px; height: 22px; accent-color: var(--oui-primary-action); border-radius: 50%; flex-shrink: 0; }
+    .action-bar {
+      position: fixed; left: var(--oui-gutter); right: var(--oui-gutter); bottom: calc(12px + var(--oui-safe-bottom));
+      max-width: 440px; margin: 0 auto; height: 64px; padding: 6px 12px; border-radius: 9999px;
+      background: var(--oui-glass-bg); backdrop-filter: var(--oui-blur-glass); border: 1px solid var(--oui-glass-border);
+      box-shadow: var(--oui-shadow-floating); display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+      transition: transform 240ms var(--oui-spring), opacity 200ms ease;
+    }
+    .action-bar.hidden { transform: translateY(100px); opacity: 0; pointer-events: none; }
+    .act-btn { border: 0; background: transparent; border-radius: 9999px; font-size: 12px; font-weight: 500; color: var(--oui-text-primary); min-height: 48px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="viewing oui-viewing-collapsible">
+      <h1 id="countTitle" style="margin:0;font-size:var(--oui-text-hero);">2 selected</h1>
+      <p style="margin:6px 0 0;color:var(--oui-text-secondary);font-size:14px;">Tap rows to select</p>
+    </section>
+
+    <section class="oui-card">
+      <label class="oui-row">
+        <input class="chk" type="checkbox" checked onchange="updateCount()" />
+        <div class="oui-row-text"><div class="oui-row-title">Invoice_Nov.pdf</div><div style="font-size:13px;color:var(--oui-text-secondary);">1.4 MB</div></div>
+      </label>
+      <div class="oui-divider-inset"></div>
+      <label class="oui-row">
+        <input class="chk" type="checkbox" checked onchange="updateCount()" />
+        <div class="oui-row-text"><div class="oui-row-title">Design_Spec.pdf</div><div style="font-size:13px;color:var(--oui-text-secondary);">820 KB</div></div>
+      </label>
+      <div class="oui-divider-inset"></div>
+      <label class="oui-row">
+        <input class="chk" type="checkbox" onchange="updateCount()" />
+        <div class="oui-row-text"><div class="oui-row-title">Notes_2026.txt</div><div style="font-size:13px;color:var(--oui-text-secondary);">14 KB</div></div>
+      </label>
+    </section>
+  </div>
+
+  <div class="action-bar" id="actionBar" role="toolbar" aria-label="Selection actions">
+    <button class="act-btn">Share</button>
+    <button class="act-btn">Move</button>
+    <button class="act-btn">Copy</button>
+    <button class="act-btn" style="color:var(--oui-danger);">Delete</button>
+  </div>
+
+  <script>
+    function updateCount() {
+      const n = document.querySelectorAll('.chk:checked').length;
+      document.getElementById('countTitle').textContent = n === 0 ? 'Select items' : `${n} selected`;
+      document.getElementById('actionBar').classList.toggle('hidden', n === 0);
+    }
+  </script>
+</body>
+</html>

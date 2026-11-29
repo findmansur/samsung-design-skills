@@ -1,0 +1,208 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "oneui": {
+    "neutral": {
+      "0": {
+        "$type": "color",
+        "$value": "#ffffff"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "#fcfcfc"
+      },
+      "20": {
+        "$type": "color",
+        "$value": "#f6f6f6"
+      },
+      "30": {
+        "$type": "color",
+        "$value": "#f2f2f2"
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#e6e6e6"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#b5b5b5"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#999999"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#8c8c8c"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#2c2c2c"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#252525"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#171717"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#0d0d0d"
+      },
+      "990": {
+        "$type": "color",
+        "$value": "#010101"
+      }
+    },
+    "semantic": {
+      "light": {
+        "bg": {
+          "$type": "color",
+          "$value": "#f6f6f6"
+        },
+        "bgAlt": {
+          "$type": "color",
+          "$value": "#f2f2f2"
+        },
+        "surface": {
+          "$type": "color",
+          "$value": "#fcfcfc"
+        },
+        "surfaceElevated": {
+          "$type": "color",
+          "$value": "#ffffff"
+        },
+        "surfaceNested": {
+          "$type": "color",
+          "$value": "#f2f2f2"
+        },
+        "textPrimary": {
+          "$type": "color",
+          "$value": "#010101"
+        },
+        "textEmphasis": {
+          "$type": "color",
+          "$value": "#252525"
+        },
+        "textSecondary": {
+          "$type": "color",
+          "$value": "#686868"
+        },
+        "textDisabled": {
+          "$type": "color",
+          "$value": "#8f8f8f"
+        },
+        "divider": {
+          "$type": "color",
+          "$value": "#e6e6e6"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#0381fe"
+        },
+        "primaryAction": {
+          "$type": "color",
+          "$value": "#0072de"
+        },
+        "danger": {
+          "$type": "color",
+          "$value": "#cc332b"
+        },
+        "success": {
+          "$type": "color",
+          "$value": "#189e52"
+        },
+        "warning": {
+          "$type": "color",
+          "$value": "#e68a00"
+        },
+        "glassBg": {
+          "$type": "color",
+          "$value": "rgba(252, 252, 252, 0.78)"
+        }
+      },
+      "dark": {
+        "bg": {
+          "$type": "color",
+          "$value": "#010101"
+        },
+        "bgAlt": {
+          "$type": "color",
+          "$value": "#0d0d0d"
+        },
+        "surface": {
+          "$type": "color",
+          "$value": "#171717"
+        },
+        "surfaceElevated": {
+          "$type": "color",
+          "$value": "#252525"
+        },
+        "surfaceNested": {
+          "$type": "color",
+          "$value": "#222222"
+        },
+        "textPrimary": {
+          "$type": "color",
+          "$value": "#fafafa"
+        },
+        "textEmphasis": {
+          "$type": "color",
+          "$value": "#f0f0f0"
+        },
+        "textSecondary": {
+          "$type": "color",
+          "$value": "#999999"
+        },
+        "textDisabled": {
+          "$type": "color",
+          "$value": "#666666"
+        },
+        "divider": {
+          "$type": "color",
+          "$value": "#2c2c2c"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#0381fe"
+        },
+        "primaryAction": {
+          "$type": "color",
+          "$value": "#3e91ff"
+        },
+        "danger": {
+          "$type": "color",
+          "$value": "#e65b52"
+        },
+        "success": {
+          "$type": "color",
+          "$value": "#28b866"
+        },
+        "warning": {
+          "$type": "color",
+          "$value": "#ffa726"
+        },
+        "glassBg": {
+          "$type": "color",
+          "$value": "rgba(37, 37, 37, 0.76)"
+        }
+      }
+    },
+    "monetDynamic": {
+      "note": "Map Android 12+ Material You Wallpaper Palette (system_accent1_600 / system_accent1_200) onto primaryAction when user enables Color Palette theming.",
+      "fallbackLight": "#0072de",
+      "fallbackDark": "#3e91ff"
+    },
+    "dexElevation": {
+      "windowShadow": {
+        "$type": "shadow",
+        "$value": "0 16px 48px rgba(0, 0, 0, 0.22)"
+      },
+      "popoverShadow": {
+        "$type": "shadow",
+        "$value": "0 10px 30px rgba(0, 0, 0, 0.14)"
+      }
+    }
+  }
+}

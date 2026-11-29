@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <title>Bottom Sheet & Wheel Picker — One UI</title>
+  <link rel="stylesheet" href="../../samsung-oneui-tokens/assets/oneui-tokens.css" />
+  <link rel="stylesheet" href="../../samsung-oneui-tokens/assets/oneui-adaptive.css" />
+  <style>
+    .shell { min-height: 100dvh; max-width: 780px; margin: 0 auto; padding: 24px var(--oui-gutter); display: flex; flex-direction: column; justify-content: space-between; }
+    .viewing { min-height: var(--oui-viewing-height); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+    .cta { min-height: 48px; width: 100%; border: 0; border-radius: 9999px; background: var(--oui-primary-action); color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
+    .scrim { position: fixed; inset: 0; background: var(--oui-scrim); display: flex; align-items: flex-end; justify-content: center; }
+    .scrim.hidden { display: none; }
+    .sheet {
+      width: 100%; max-width: 520px; background: var(--oui-surface-elevated);
+      border-radius: 28px 28px 0 0; padding: 12px 24px calc(24px + var(--oui-safe-bottom));
+      max-height: calc(100dvh - 24px); overflow-y: auto; box-shadow: var(--oui-shadow-dialog);
+    }
+    .handle { width: 40px; height: 4px; border-radius: 9999px; background: var(--oui-divider); margin: 0 auto 16px; }
+    .wheel { position: relative; background: var(--oui-surface-nested); border-radius: 22px; padding: 16px; display: grid; grid-template-columns: 1fr 16px 1fr 1fr; text-align: center; align-items: center; font-variant-numeric: tabular-nums; margin-bottom: 16px; }
+    .band { position: absolute; left: 12px; right: 12px; top: 50%; transform: translateY(-50%); height: 48px; border-radius: 14px; background: var(--oui-primary-tint); pointer-events: none; }
+    .w-btn { border: 0; background: transparent; color: var(--oui-text-secondary); min-height: 44px; font-size: 18px; cursor: pointer; position: relative; z-index: 2; }
+    .w-cur { font-size: 28px; font-weight: 600; color: var(--oui-text-primary); position: relative; z-index: 2; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .chip { min-height: 44px; padding: 0 16px; border: 0; border-radius: 9999px; background: var(--oui-surface-nested); color: var(--oui-text-primary); font-size: 14px; cursor: pointer; }
+    .chip[aria-pressed="true"] { background: var(--oui-primary-tint); color: var(--oui-primary-tint-text); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="viewing oui-viewing-collapsible">
+      <h1 style="margin:0;font-size:var(--oui-text-hero);">Alarms</h1>
+      <p id="summary" style="margin:6px 0 0;color:var(--oui-text-secondary);font-size:14px;">8:30 AM · Daily</p>
+    </section>
+    <button class="cta" onclick="document.getElementById('scrim').classList.remove('hidden')">Set reminder</button>
+  </div>
+
+  <div class="scrim" id="scrim" role="dialog" aria-modal="true" aria-label="Set reminder">
+    <div class="sheet">
+      <div class="handle"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h2 style="margin:0;font-size:19px;">Set reminder</h2>
+        <button onclick="closeSheet()" style="min-width:44px;min-height:44px;border:0;border-radius:50%;background:var(--oui-surface-nested);cursor:pointer;">✕</button>
+      </div>
+      <div class="wheel">
+        <div class="band"></div>
+        <button class="w-btn" onclick="stepH(-1)" id="hPrev">07</button><span></span><button class="w-btn" onclick="stepM(-5)" id="mPrev">25</button><span></span>
+        <div class="w-cur" id="hCur">08</div><div class="w-cur" style="font-size:22px;">:</div><div class="w-cur" id="mCur">30</div>
+        <button class="w-btn" style="color:var(--oui-primary-tint-text);font-weight:600;" onclick="toggleAm()" id="amCur">AM</button>
+        <button class="w-btn" onclick="stepH(1)" id="hNext">09</button><span></span><button class="w-btn" onclick="stepM(5)" id="mNext">35</button><span></span>
+      </div>
+      <div class="chips">
+        <button class="chip" aria-pressed="false" onclick="pickChip(this)">Once</button>
+        <button class="chip" aria-pressed="true" onclick="pickChip(this)">Daily</button>
+        <button class="chip" aria-pressed="false" onclick="pickChip(this)">Weekdays</button>
+      </div>
+      <button class="cta" onclick="saveSheet()">Save</button>
+    </div>
+  </div>
+
+  <script>
+    let h = 8, m = 30, am = 'AM', repeat = 'Daily';
+    const pad = n => String(n).padStart(2, '0');
+    function render() {
+      const prevH = h === 1 ? 12 : h - 1, nextH = h === 12 ? 1 : h + 1;
+      const prevM = (m + 55) % 60, nextM = (m + 5) % 60;
+      document.getElementById('hPrev').textContent = pad(prevH);
+      document.getElementById('hCur').textContent = pad(h);
+      document.getElementById('hNext').textContent = pad(nextH);
+      document.getElementById('mPrev').textContent = pad(prevM);
+      document.getElementById('mCur').textContent = pad(m);
+      document.getElementById('mNext').textContent = pad(nextM);
+      document.getElementById('amCur').textContent = am;
+    }
+    function stepH(d) { h = ((h - 1 + d + 12) % 12) + 1; render(); }
+    function stepM(d) { m = (m + d + 60) % 60; render(); }
+    function toggleAm() { am = am === 'AM' ? 'PM' : 'AM'; render(); }
+    function pickChip(btn) {
+      document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', 'false'));
+      btn.setAttribute('aria-pressed', 'true');
+      repeat = btn.textContent;
+    }
+    function closeSheet() { document.getElementById('scrim').classList.add('hidden'); }
+    function saveSheet() {
+      document.getElementById('summary').textContent = `${h}:${pad(m)} ${am} · ${repeat}`;
+      closeSheet();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+/* ==========================================================================
+   Samsung One UI Adaptive Behavior & Accessibility Layer
+   Pair with oneui-tokens.css to handle Font Scale (up to 200%), Screen Zoom,
+   Landscape/Multi-Window, RTL, Reduced Motion, Reduced Transparency & High Contrast.
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Never set a px font-size here so browser/OS user font scale (85%–200%) works natively */
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--oui-font-sans);
+  background: var(--oui-bg);
+  color: var(--oui-text-primary);
+  line-height: 1.4;
+  overflow-x: clip;
+}
+
+/* Logical Focus Block & Row Defaults (200% Font-Scale Safe) */
+.oui-card {
+  background: var(--oui-surface);
+  border-radius: var(--oui-radius-card);
+  box-shadow: var(--oui-shadow-card);
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.oui-row {
+  min-height: var(--oui-touch-min);
+  padding-block: 0.875rem;
+  padding-inline: var(--oui-card-padding-x);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  flex-wrap: wrap;
+}
+
+.oui-row-text {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.oui-divider {
+  height: 1px;
+  background: var(--oui-divider);
+  margin-inline: var(--oui-card-padding-x);
+}
+
+.oui-divider-inset {
+  height: 1px;
+  background: var(--oui-divider);
+  margin-inline-start: calc(var(--oui-card-padding-x) + 3.5rem);
+  margin-inline-end: var(--oui-card-padding-x);
+}
+
+/* Automatic Column Collapse on Narrow Containers / High Font Scale / High Screen Zoom */
+.oui-dialog-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: 0.75rem;
+}
+
+/* Directional Icon Flip for RTL Languages */
+[dir="rtl"] .oui-rtl-flip {
+  transform: scaleX(-1);
+}
+
+/* Keyboard Focus Ring (Accessibility) */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2.5px solid var(--oui-primary-action);
+  outline-offset: 2px;
+}
+
+/* Ultra-Narrow Viewports (< 360px: Z Flip Cover, Split-Screen, or Max Screen Zoom) */
+@media (max-width: 359px) {
+  :root {
+    --oui-gutter: 16px;
+    --oui-card-padding-x: 16px;
+  }
+}
+
+/* Landscape Phone / Short Multi-Window (< 520px Height): Collapse Viewing Area */
+@media (max-height: 520px) {
+  :root {
+    --oui-viewing-height: 56px;
+    --oui-bottom-bar-height: 54px;
+  }
+  .oui-viewing-collapsible {
+    min-height: 56px !important;
+    padding-block: 0.5rem !important;
+  }
+}
+
+/* High Contrast Preference */
+@media (prefers-contrast: more) {
+  :root {
+    --oui-divider: currentColor;
+    --oui-glass-bg: var(--oui-surface-elevated);
+    --oui-nowbar-bg: var(--oui-surface-elevated);
+  }
+  .oui-card,
+  .oui-dialog,
+  .oui-floating-pill {
+    border: 1.5px solid var(--oui-text-secondary);
+  }
+}
+
+/* Reduced Transparency Preference: Replace Frosted Blur with Solid Elevated Surfaces */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --oui-glass-bg: var(--oui-surface-elevated);
+    --oui-nowbar-bg: var(--oui-surface-elevated);
+    --oui-blur-glass: none;
+  }
+}
+
+/* Reduced Motion Preference: Eliminate Spring Overshoot & Scale Transitions */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

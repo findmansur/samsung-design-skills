@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <title>Controls — Dark AMOLED One UI</title>
+  <link rel="stylesheet" href="../../samsung-oneui-tokens/assets/oneui-tokens.css" />
+  <link rel="stylesheet" href="../../samsung-oneui-tokens/assets/oneui-adaptive.css" />
+  <style>
+    .shell { min-height: 100dvh; max-width: 780px; margin: 0 auto; padding: 0 var(--oui-gutter) calc(108px + var(--oui-safe-bottom)); }
+    .viewing { min-height: var(--oui-viewing-height); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+    .viewing h1 { margin: 0; font-size: var(--oui-text-hero); }
+    .viewing p { margin: 6px 0 0; font-size: var(--oui-text-sub); color: var(--oui-text-secondary); }
+    .tile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 12px; margin-bottom: 12px; }
+    .pill-tile {
+      min-height: 60px; border-radius: 9999px; border: 0; padding: 10px 18px;
+      display: flex; align-items: center; gap: 12px; text-align: left; cursor: pointer;
+      background: var(--oui-surface-elevated); color: var(--oui-text-primary);
+    }
+    .pill-tile[aria-pressed="true"] { background: #0066cc; color: #fff; }
+    .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .pillar {
+      height: 170px; border-radius: 26px; background: var(--oui-surface); position: relative;
+      overflow: hidden; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 14px; cursor: pointer;
+    }
+    .pillar-fill { position: absolute; inset: auto 0 0 0; border-radius: 20px 20px 26px 26px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 14px; transition: height 180ms var(--oui-spring); }
+    .pillar-label { position: relative; z-index: 2; font-size: 13px; font-weight: 600; }
+    .switch { appearance: none; width: 46px; height: 26px; border-radius: 9999px; background: var(--oui-text-disabled); position: relative; cursor: pointer; flex-shrink: 0; }
+    .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform 220ms var(--oui-spring-bounce); }
+    .switch:checked { background: var(--oui-primary-action); }
+    .switch:checked::after { transform: translateX(20px); }
+    .dock {
+      position: fixed; left: var(--oui-gutter); right: var(--oui-gutter); bottom: calc(12px + var(--oui-safe-bottom));
+      max-width: 440px; margin: 0 auto; height: 64px; padding: 6px; border-radius: 9999px;
+      background: var(--oui-glass-bg); backdrop-filter: var(--oui-blur-glass); border: 1px solid var(--oui-glass-border);
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+    }
+    .tab { border: 0; border-radius: 9999px; background: transparent; color: var(--oui-text-secondary); font-size: 12px; font-weight: 500; cursor: pointer; }
+    .tab[aria-selected="true"] { background: var(--oui-glass-pill-active); color: var(--oui-primary-action); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="viewing oui-viewing-collapsible">
+      <h1>Living room</h1>
+      <p>4 devices active</p>
+    </section>
+
+    <div class="tile-grid">
+      <button class="pill-tile" aria-pressed="true" onclick="this.setAttribute('aria-pressed', this.getAttribute('aria-pressed')==='true'?'false':'true')">
+        <div><div style="font-weight:600;font-size:15px;">Wi-Fi</div><div style="font-size:12px;opacity:.8;">Home 6E</div></div>
+      </button>
+      <button class="pill-tile" aria-pressed="false" onclick="this.setAttribute('aria-pressed', this.getAttribute('aria-pressed')==='true'?'false':'true')">
+        <div><div style="font-weight:600;font-size:15px;">Lights</div><div style="font-size:12px;opacity:.7;">Warm 78%</div></div>
+      </button>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar" onclick="stepFill(this, 'bVal')">
+        <div class="pillar-fill" style="height:76%; background:#fafafa;">
+          <span class="pillar-label" id="bVal" style="color:#010101;">Light · 76%</span>
+        </div>
+      </div>
+      <div class="pillar" onclick="stepFill(this, 'vVal')">
+        <div class="pillar-fill" style="height:54%; background:#3e91ff;">
+          <span class="pillar-label" id="vVal" style="color:#010101;">Audio · 54%</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="oui-card">
+      <label class="oui-row">
+        <span class="oui-row-text oui-row-title">Adaptive lighting</span>
+        <input class="switch" type="checkbox" checked />
+      </label>
+      <div class="oui-divider"></div>
+      <label class="oui-row">
+        <span class="oui-row-text oui-row-title">Night quiet mode</span>
+        <input class="switch" type="checkbox" />
+      </label>
+    </section>
+  </div>
+
+  <nav class="dock" role="tablist">
+    <button class="tab" role="tab" aria-selected="true">Rooms</button>
+    <button class="tab" role="tab" aria-selected="false">Scenes</button>
+    <button class="tab" role="tab" aria-selected="false">Settings</button>
+  </nav>
+
+  <script>
+    function stepFill(el, id) {
+      const fill = el.querySelector('.pillar-fill');
+      const cur = parseInt(fill.style.height, 10) || 50;
+      const next = cur >= 90 ? 30 : cur + 15;
+      fill.style.height = next + '%';
+      document.getElementById(id).textContent = (id === 'bVal' ? 'Light · ' : 'Audio · ') + next + '%';
+    }
+  </script>
+</body>
+</html>

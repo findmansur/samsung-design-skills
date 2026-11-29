@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.OneUI" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/oui_bg</item>
+        <item name="colorPrimary">@color/oui_primary</item>
+        <item name="colorSurface">@color/oui_surface</item>
+        <item name="colorOnSurface">@color/oui_text_primary</item>
+        <item name="colorError">@color/oui_danger</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

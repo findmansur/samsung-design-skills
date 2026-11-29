@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="oui_radius_card">26dp</dimen>
+    <dimen name="oui_radius_dialog">28dp</dimen>
+    <dimen name="oui_radius_medium">20dp</dimen>
+    <dimen name="oui_radius_small">12dp</dimen>
+    <dimen name="oui_gutter">24dp</dimen>
+    <dimen name="oui_gutter_compact">16dp</dimen>
+    <dimen name="oui_card_padding_x">20dp</dimen>
+    <dimen name="oui_card_padding_y">16dp</dimen>
+    <dimen name="oui_card_gap">12dp</dimen>
+    <dimen name="oui_touch_min">48dp</dimen>
+    <dimen name="oui_list_single_height">56dp</dimen>
+    <dimen name="oui_list_double_height">72dp</dimen>
+    <dimen name="oui_appbar_collapsed_height">56dp</dimen>
+    <dimen name="oui_bottom_bar_height">64dp</dimen>
+</resources>

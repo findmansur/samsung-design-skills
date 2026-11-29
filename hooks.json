@@ -1,0 +1,16 @@
+{
+  "oneui-ui-post-write-audit": {
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./scripts/hook_post_write.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

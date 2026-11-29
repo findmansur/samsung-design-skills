@@ -1,0 +1,91 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "name": "Samsung One UI Design Tokens",
+  "version": "8.5",
+  "color": {
+    "light": {
+      "bg": "#f6f6f6",
+      "bgAlt": "#f2f2f2",
+      "surface": "#fcfcfc",
+      "surfaceElevated": "#ffffff",
+      "surfaceNested": "#f2f2f2",
+      "textPrimary": "#010101",
+      "textEmphasis": "#252525",
+      "textSecondary": "#686868",
+      "textDisabled": "#8f8f8f",
+      "divider": "#e6e6e6",
+      "primary": "#0381fe",
+      "primaryAction": "#0072de",
+      "danger": "#cc332b",
+      "success": "#189e52",
+      "warning": "#e68a00",
+      "glassBg": "rgba(252, 252, 252, 0.78)"
+    },
+    "dark": {
+      "bg": "#010101",
+      "bgAlt": "#0d0d0d",
+      "surface": "#171717",
+      "surfaceElevated": "#252525",
+      "surfaceNested": "#222222",
+      "textPrimary": "#fafafa",
+      "textEmphasis": "#f0f0f0",
+      "textSecondary": "#999999",
+      "textDisabled": "#666666",
+      "divider": "#2c2c2c",
+      "primary": "#0381fe",
+      "primaryAction": "#3e91ff",
+      "danger": "#e65b52",
+      "success": "#28b866",
+      "warning": "#ffa726",
+      "glassBg": "rgba(37, 37, 37, 0.76)"
+    }
+  },
+  "radius": {
+    "card": "26px",
+    "dialog": "28px",
+    "medium": "20px",
+    "small": "12px",
+    "pill": "9999px"
+  },
+  "spacing": {
+    "gutter": "24px",
+    "gutterCompact": "16px",
+    "cardPaddingX": "20px",
+    "cardPaddingY": "16px",
+    "cardGap": "12px",
+    "touchMin": "48px",
+    "listSingleHeight": "56px",
+    "listDoubleHeight": "72px",
+    "appbarCollapsedHeight": "56px",
+    "bottomBarHeight": "64px"
+  },
+  "typography": {
+    "fontFamily": "\"SamsungOne\", \"One UI Sans\", \"Pretendard\", -apple-system, BlinkMacSystemFont, \"Roboto\", sans-serif",
+    "heroTitle": { "size": "40px", "lineHeight": 1.15, "weight": 600 },
+    "appbarTitle": { "size": "20px", "lineHeight": 1.25, "weight": 600 },
+    "dialogTitle": { "size": "19px", "lineHeight": 1.3, "weight": 600 },
+    "listTitle": { "size": "17px", "lineHeight": 1.35, "weight": 500 },
+    "body": { "size": "15px", "lineHeight": 1.4, "weight": 400 },
+    "button": { "size": "15px", "lineHeight": 1.2, "weight": 600 },
+    "subheader": { "size": "13px", "lineHeight": 1.35, "weight": 600 },
+    "listSubtext": { "size": "13px", "lineHeight": 1.4, "weight": 400 },
+    "tabLabel": { "size": "12px", "lineHeight": 1.2, "weight": 500 }
+  },
+  "breakpoints": {
+    "compactMax": "599px",
+    "mediumMin": "600px",
+    "expandedMin": "960px",
+    "splitRatioMedium": "42% / 58%",
+    "splitRatioFoldable": "50% / 50%",
+    "splitRatioExpanded": "38% / 62%"
+  },
+  "motion": {
+    "spring": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "springBounce": "cubic-bezier(0.34, 1.36, 0.64, 1)",
+    "fastMs": 160,
+    "baseMs": 280,
+    "expandMs": 380,
+    "pressScale": 0.97,
+    "glassBlur": "24px"
+  }
+}

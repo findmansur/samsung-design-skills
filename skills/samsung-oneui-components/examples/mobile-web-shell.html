@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <title>Galaxy Focus — One UI Reference Shell</title>
+  <link rel="stylesheet" href="../../samsung-oneui-tokens/assets/oneui-tokens.css" />
+  <link rel="stylesheet" href="../../samsung-oneui-tokens/assets/oneui-adaptive.css" />
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: var(--oui-font-sans);
+      background: var(--oui-bg);
+      color: var(--oui-text-primary);
+      line-height: 1.4;
+    }
+
+    .oui-shell {
+      min-height: 100dvh;
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(156px + var(--oui-safe-bottom));
+    }
+
+    /* VIEWING AREA (Top ~38% on mobile, non-interactive) */
+    .oui-viewing {
+      min-height: var(--oui-viewing-height);
+      padding: 48px var(--oui-gutter) 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      transition: min-height var(--oui-dur-expand) var(--oui-spring), opacity var(--oui-dur-base) var(--oui-spring);
+    }
+    .oui-viewing h1 {
+      margin: 0;
+      font-size: var(--oui-text-hero);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .oui-viewing p {
+      margin: 6px 0 0;
+      font-size: var(--oui-text-sub);
+      color: var(--oui-text-secondary);
+    }
+
+    /* STICKY CONDENSED BAR (Visible on scroll) */
+    .oui-appbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: var(--oui-appbar-collapsed);
+      padding: 0 var(--oui-gutter);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: color-mix(in srgb, var(--oui-bg) 86%, transparent);
+      backdrop-filter: var(--oui-blur-glass);
+    }
+    .oui-appbar-title {
+      font-size: var(--oui-text-appbar);
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity var(--oui-dur-fast) var(--oui-spring), transform var(--oui-dur-fast) var(--oui-spring);
+    }
+    .is-scrolled .oui-appbar-title {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* INTERACTION AREA (Thumb Zone) */
+    .oui-interaction {
+      padding: 0 var(--oui-gutter);
+      display: flex;
+      flex-direction: column;
+      gap: var(--oui-card-gap);
+      max-width: 780px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .oui-subheader {
+      padding: 12px 16px 2px;
+      font-size: var(--oui-text-sub);
+      font-weight: 600;
+      color: var(--oui-text-secondary);
+    }
+
+    .oui-card {
+      background: var(--oui-surface);
+      border-radius: var(--oui-radius-card);
+      box-shadow: var(--oui-shadow-card);
+      overflow: hidden;
+    }
+
+    .oui-row {
+      min-height: 56px;
+      padding: 14px var(--oui-card-padding-x);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      transition: background var(--oui-dur-fast) ease, transform var(--oui-dur-fast) var(--oui-spring);
+    }
+    .oui-row:active {
+      background: var(--oui-surface-pressed);
+      transform: scale(0.99);
+    }
+    .oui-row-title {
+      font-size: var(--oui-text-list-title);
+      font-weight: 500;
+    }
+    .oui-row-sub {
+      font-size: var(--oui-text-sub);
+      color: var(--oui-text-secondary);
+      margin-top: 2px;
+    }
+    .oui-divider {
+      height: 1px;
+      background: var(--oui-divider);
+      margin: 0 var(--oui-card-padding-x);
+    }
+
+    /* SWITCH */
+    .oui-switch {
+      appearance: none;
+      width: 46px;
+      height: 26px;
+      border-radius: var(--oui-radius-pill);
+      background: var(--oui-text-disabled);
+      position: relative;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background var(--oui-dur-base) var(--oui-spring);
+    }
+    .oui-switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform var(--oui-dur-base) var(--oui-spring-bounce);
+    }
+    .oui-switch:checked { background: var(--oui-primary-action); }
+    .oui-switch:checked::after { transform: translateX(20px); }
+
+    /* THUMB SEARCH PILL + PRIMARY CTA */
+    .oui-search-pill {
+      height: var(--oui-touch-min);
+      border-radius: var(--oui-radius-pill);
+      background: var(--oui-surface);
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--oui-shadow-card);
+    }
+    .oui-search-pill input {
+      border: 0;
+      background: transparent;
+      color: var(--oui-text-primary);
+      font-size: var(--oui-text-body);
+      width: 100%;
+      min-height: 44px;
+      outline: none;
+    }
+
+    .oui-cta {
+      min-height: var(--oui-touch-min);
+      width: 100%;
+      border: 0;
+      border-radius: var(--oui-radius-pill);
+      background: var(--oui-primary-action);
+      color: var(--oui-on-primary);
+      font-size: var(--oui-text-body);
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform var(--oui-dur-fast) var(--oui-spring);
+    }
+    .oui-cta:active { transform: scale(0.97); }
+
+    /* NOW BAR + FLOATING PILL TAB BAR (Lower Thumb Sweet Spot) */
+    .oui-bottom-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(12px + var(--oui-safe-bottom));
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 0 var(--oui-gutter);
+      pointer-events: none;
+    }
+    .oui-nowbar, .oui-tabbar {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 440px;
+      backdrop-filter: var(--oui-blur-glass);
+      border: 1px solid var(--oui-glass-border);
+      box-shadow: var(--oui-shadow-floating);
+      border-radius: var(--oui-radius-pill);
+    }
+    .oui-nowbar {
+      min-height: 54px;
+      padding: 8px 12px;
+      background: var(--oui-nowbar-bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .oui-nowbar-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--oui-primary-tint);
+      color: var(--oui-primary-action);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .oui-tabbar {
+      height: var(--oui-bottom-bar-height);
+      padding: 6px;
+      background: var(--oui-glass-bg);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+    .oui-tab {
+      border: 0;
+      background: transparent;
+      border-radius: var(--oui-radius-pill);
+      color: var(--oui-text-secondary);
+      font-size: var(--oui-text-tab);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background var(--oui-dur-base) var(--oui-spring-bounce), color var(--oui-dur-fast) ease;
+    }
+    .oui-tab[aria-selected="true"] {
+      background: var(--oui-glass-pill-active);
+      color: var(--oui-primary-action);
+      font-weight: 600;
+    }
+
+    /* BOTTOM-ANCHORED CONFIRMATION DIALOG */
+    .oui-scrim {
+      position: fixed;
+      inset: 0;
+      background: var(--oui-scrim);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px var(--oui-gutter) calc(16px + var(--oui-safe-bottom));
+      z-index: 60;
+    }
+    .oui-scrim.open { display: flex; }
+    .oui-dialog {
+      width: 100%;
+      max-width: 440px;
+      background: var(--oui-surface-elevated);
+      border-radius: var(--oui-radius-dialog);
+      padding: 24px;
+      box-shadow: var(--oui-shadow-dialog);
+    }
+    .oui-dialog h2 { margin: 0 0 8px; font-size: var(--oui-text-dialog-title); }
+    .oui-dialog p { margin: 0 0 20px; font-size: var(--oui-text-body); color: var(--oui-text-secondary); }
+    .oui-dialog-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .oui-btn-soft {
+      min-height: 46px;
+      border: 0;
+      border-radius: var(--oui-radius-pill);
+      background: var(--oui-surface-nested);
+      color: var(--oui-text-primary);
+      font-size: var(--oui-text-body);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media (min-width: 600px) {
+      .oui-viewing { min-height: 150px; padding-top: 32px; }
+      .oui-scrim { align-items: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="oui-shell" id="shell">
+    <header class="oui-appbar">
+      <span class="oui-appbar-title">Focus</span>
+      <span style="font-size: var(--oui-text-sub); color: var(--oui-text-secondary);">Active</span>
+    </header>
+
+    <!-- Top Viewing Area (Display Only) -->
+    <section class="oui-viewing oui-viewing-collapsible" aria-label="Viewing area">
+      <h1>Focus</h1>
+      <p>2 active routines</p>
+    </section>
+
+    <!-- Bottom Interaction Area (Thumb Zone) -->
+    <main class="oui-interaction">
+      <div class="oui-search-pill">
+        <span aria-hidden="true">&#128269;</span>
+        <input type="search" placeholder="Search" aria-label="Search" />
+      </div>
+
+      <div class="oui-subheader">Controls</div>
+      <section class="oui-card">
+        <label class="oui-row">
+          <div>
+            <div class="oui-row-title">Do not disturb</div>
+            <div class="oui-row-sub">Until 7:00 AM</div>
+          </div>
+          <input class="oui-switch" type="checkbox" checked />
+        </label>
+        <div class="oui-divider"></div>
+        <label class="oui-row">
+          <div>
+            <div class="oui-row-title">Dim screen</div>
+          </div>
+          <input class="oui-switch" type="checkbox" />
+        </label>
+      </section>
+
+      <button class="oui-cta" id="openDialog">Start session</button>
+    </main>
+  </div>
+
+  <!-- Now Bar + One UI 8.5 Floating Pill Tab Bar -->
+  <div class="oui-bottom-dock">
+    <div class="oui-nowbar" role="region" aria-label="Live activity">
+      <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+        <div class="oui-nowbar-dot">F</div>
+        <div style="min-width:0;">
+          <div style="font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Deep work</div>
+          <div style="font-size:12px; color:var(--oui-text-secondary);">14:20 left</div>
+        </div>
+      </div>
+      <button class="oui-btn-soft" style="min-height:44px; min-width:68px; padding:0 16px; font-size:13px;">Pause</button>
+    </div>
+
+    <nav class="oui-tabbar" role="tablist" aria-label="Main navigation">
+      <button class="oui-tab" role="tab" aria-selected="true">Home</button>
+      <button class="oui-tab" role="tab" aria-selected="false">Stats</button>
+      <button class="oui-tab" role="tab" aria-selected="false">Settings</button>
+    </nav>
+  </div>
+
+  <!-- Bottom-Anchored Dialog -->
+  <div class="oui-scrim" id="dialogScrim" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <div class="oui-dialog">
+      <h2 id="dlgTitle">Start 25-minute session?</h2>
+      <p>Notifications stay muted until timer ends.</p>
+      <div class="oui-dialog-actions">
+        <button class="oui-btn-soft" id="closeDialog">Cancel</button>
+        <button class="oui-cta" id="confirmDialog">Start</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const shell = document.getElementById('shell');
+    const scrim = document.getElementById('dialogScrim');
+    window.addEventListener('scroll', () => {
+      shell.classList.toggle('is-scrolled', window.scrollY > 48);
+    }, { passive: true });
+    document.getElementById('openDialog').onclick = () => scrim.classList.add('open');
+    document.getElementById('closeDialog').onclick = () => scrim.classList.remove('open');
+    document.getElementById('confirmDialog').onclick = () => scrim.classList.remove('open');
+  </script>
+</body>
+</html>

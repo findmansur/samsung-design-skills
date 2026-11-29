@@ -1,0 +1,15 @@
+{
+  "name": "samsung-one-ui",
+  "displayName": "Samsung One UI Design System",
+  "version": "1.0.0",
+  "author": "findmansur",
+  "homepage": "https://github.com/findmansur/samsung-design-skills",
+  "repository": "https://github.com/findmansur/samsung-design-skills.git",
+  "description": "Enforces Samsung One UI (6/7/8/8.5) thumb-accessible ergonomics, clean minimal-text interfaces, exact design tokens, and complete component specifications across all web and mobile apps.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Design a thumb-friendly mobile and web screen using Samsung One UI rules",
+    "Build a settings view with Focus Blocks, SwitchBars, and bottom-anchored dialogs",
+    "Audit my UI for thumb reachability, One UI component compliance, and minimal text"
+  ]
+}

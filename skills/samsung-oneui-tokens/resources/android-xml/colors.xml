@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="oui_bg">#f6f6f6</color>
+    <color name="oui_bg_alt">#f2f2f2</color>
+    <color name="oui_surface">#fcfcfc</color>
+    <color name="oui_surface_elevated">#ffffff</color>
+    <color name="oui_surface_nested">#f2f2f2</color>
+    <color name="oui_text_primary">#010101</color>
+    <color name="oui_text_emphasis">#252525</color>
+    <color name="oui_text_secondary">#686868</color>
+    <color name="oui_text_disabled">#8f8f8f</color>
+    <color name="oui_divider">#e6e6e6</color>
+    <color name="oui_primary">#0381fe</color>
+    <color name="oui_primary_action">#0072de</color>
+    <color name="oui_danger">#cc332b</color>
+    <color name="oui_success">#189e52</color>
+    <color name="oui_warning">#e68a00</color>
+</resources>

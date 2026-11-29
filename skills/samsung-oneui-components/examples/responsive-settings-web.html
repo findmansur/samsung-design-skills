@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <title>Settings — Responsive One UI Split</title>
+  <link rel="stylesheet" href="../../samsung-oneui-tokens/assets/oneui-tokens.css" />
+  <link rel="stylesheet" href="../../samsung-oneui-tokens/assets/oneui-adaptive.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--oui-font-sans);
+      background: var(--oui-bg);
+      color: var(--oui-text-primary);
+    }
+
+    .oui-responsive-app {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .oui-rail {
+      display: none;
+    }
+
+    .oui-workspace {
+      flex: 1;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px var(--oui-gutter) calc(96px + var(--oui-safe-bottom));
+    }
+
+    .oui-pane-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .oui-switchbar {
+      min-height: 60px;
+      padding: 14px 22px;
+      border-radius: var(--oui-radius-pill);
+      background: var(--oui-primary-tint);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .oui-switchbar strong {
+      font-size: var(--oui-text-list-title);
+      color: var(--oui-primary-tint-text);
+    }
+
+    .oui-card {
+      background: var(--oui-surface);
+      border-radius: var(--oui-radius-card);
+      overflow: hidden;
+    }
+
+    .oui-item {
+      min-height: 56px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .oui-item + .oui-item {
+      border-top: 1px solid var(--oui-divider);
+      margin-inline: 20px;
+      padding-inline: 0;
+    }
+    .oui-item:first-child { margin-inline: 0; padding-inline: 20px; }
+
+    /* Medium / Foldable / Tablet: Left Navigation Rail + 42/58 Dual Pane */
+    @media (min-width: 600px) {
+      .oui-responsive-app { flex-direction: row; }
+      .oui-rail {
+        width: 80px;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        padding: 20px 8px;
+        border-right: 1px solid var(--oui-divider);
+      }
+      .oui-rail-btn {
+        width: 56px;
+        min-height: 48px;
+        border: 0;
+        border-radius: var(--oui-radius-pill);
+        background: transparent;
+        color: var(--oui-text-secondary);
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .oui-rail-btn[aria-current="page"] {
+        background: var(--oui-primary-tint);
+        color: var(--oui-primary-action);
+        font-weight: 600;
+      }
+      .oui-pane-grid {
+        grid-template-columns: 42% 58%;
+      }
+    }
+
+    /* Expanded Desktop Web: 38/62 Split */
+    @media (min-width: 960px) {
+      .oui-pane-grid {
+        grid-template-columns: 38% 62%;
+        gap: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="oui-responsive-app">
+    <aside class="oui-rail" aria-label="Primary rail">
+      <button class="oui-rail-btn" aria-current="page">Display</button>
+      <button class="oui-rail-btn">Sound</button>
+      <button class="oui-rail-btn">Sync</button>
+    </aside>
+
+    <main class="oui-workspace">
+      <header style="padding: 16px 0 24px;">
+        <h1 style="margin:0; font-size:var(--oui-text-hero); font-weight:600;">Display</h1>
+      </header>
+
+      <div class="oui-pane-grid">
+        <section class="oui-card" aria-label="Categories">
+          <div class="oui-item">
+            <span>Theme</span>
+            <span style="color:var(--oui-primary-action); font-size:13px;">Auto</span>
+          </div>
+          <div class="oui-item">
+            <span>Text size</span>
+            <span style="color:var(--oui-text-secondary); font-size:13px;">Default</span>
+          </div>
+        </section>
+
+        <section>
+          <div class="oui-switchbar">
+            <strong>Adaptive color</strong>
+            <span style="font-size:13px; color:var(--oui-primary-tint-text); font-weight:600;">On</span>
+          </div>
+          <div class="oui-card">
+            <div class="oui-item">
+              <span>Smooth motion</span>
+              <span style="color:var(--oui-primary-action); font-size:13px;">120 Hz</span>
+            </div>
+            <div class="oui-item">
+              <span>Eye comfort</span>
+              <span style="color:var(--oui-text-secondary); font-size:13px;">Off</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

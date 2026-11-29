@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <title>Foldable Hinge & RTL Demo — One UI</title>
+  <link rel="stylesheet" href="../../samsung-oneui-tokens/assets/oneui-tokens.css" />
+  <link rel="stylesheet" href="../../samsung-oneui-tokens/assets/oneui-adaptive.css" />
+  <style>
+    .wrap { min-height: 100dvh; display: flex; flex-direction: column; justify-content: space-between; max-width: 1200px; margin: 0 auto; padding: 20px var(--oui-gutter) calc(24px + var(--oui-safe-bottom)); gap: 16px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .pill { min-height: 48px; width: 100%; padding: 0 20px; border: 0; border-radius: 9999px; background: var(--oui-primary-action); color: #fff; font-weight: 600; cursor: pointer; }
+    .panes { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 600px) {
+      .wrap { justify-content: flex-start; }
+      .pill { width: auto; align-self: flex-end; }
+      .panes { grid-template-columns: 42% 58%; }
+    }
+    @media (horizontal-viewport-segments: 2) {
+      .panes { grid-template-columns: env(viewport-segment-width 0 0) 1fr; gap: 24px; }
+    }
+    @media (min-width: 960px) {
+      .panes { grid-template-columns: 38% 62%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div>
+      <header class="topbar" style="margin-bottom:16px;">
+        <h1 style="margin:0;font-size:var(--oui-text-appbar);">Messages</h1>
+      </header>
+
+      <div class="panes">
+        <section class="oui-card" aria-label="Threads">
+          <div class="oui-row">
+            <div class="oui-row-text"><div class="oui-row-title">Team updates</div><div style="font-size:13px;color:var(--oui-text-secondary);">Meeting at 3 PM</div></div>
+            <span class="oui-rtl-flip" aria-hidden="true">&#8250;</span>
+          </div>
+          <div class="oui-divider"></div>
+          <div class="oui-row">
+            <div class="oui-row-text"><div class="oui-row-title">Design team</div><div style="font-size:13px;color:var(--oui-text-secondary);">Updated tokens</div></div>
+            <span class="oui-rtl-flip" aria-hidden="true">&#8250;</span>
+          </div>
+        </section>
+
+        <section class="oui-card" style="padding:20px;">
+          <h2 style="margin:0 0 8px;font-size:18px;">Team updates</h2>
+          <p style="margin:0;color:var(--oui-text-secondary);font-size:15px;">Ready for foldable hinge and RTL mirroring.</p>
+        </section>
+      </div>
+    </div>
+
+    <button class="pill" onclick="toggleRtl()">Toggle RTL</button>
+  </div>
+
+  <script>
+    function toggleRtl() {
+      const root = document.documentElement;
+      const isRtl = root.getAttribute('dir') === 'rtl';
+      root.setAttribute('dir', isRtl ? 'ltr' : 'rtl');
+    }
+  </script>
+</body>
+</html>
